@@ -1,0 +1,4 @@
+# Wealthsimple's shared style (Standard, plus Rails and RSpec cops)
+inherit_gem:
+  ws-style:
+    - default.yml
