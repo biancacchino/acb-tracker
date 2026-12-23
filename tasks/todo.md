@@ -48,7 +48,7 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 
 ## Days 9-10: deploy and README
 - [ ] Deploy to Render or Fly.io with a managed Postgres
-- [ ] Add an RSpec job to the GitHub Actions CI (needs a Postgres service)
+- [x] Add an RSpec job to the GitHub Actions CI (needs a Postgres service)
 - [ ] README: what it does, how to run it, a screenshot, the live link
 - [ ] README "Money handling" section:
   - Money is `BigDecimal` in Ruby and `decimal` in Postgres
