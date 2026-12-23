@@ -43,8 +43,8 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 - [x] Request specs for the report page
 
 ## Day 8: GraphQL
-- [ ] Add `graphql-ruby` with a small read-only schema: securities, holdings, gains by year
-- [ ] Return money as strings, not floats (GraphQL `Float` would lose precision)
+- [x] Add `graphql-ruby` with a small read-only schema: securities, holdings, gains by year
+- [x] Return money as strings, not floats (GraphQL `Float` would lose precision)
 
 ## Days 9-10: deploy and README
 - [ ] Deploy to Render or Fly.io with a managed Postgres

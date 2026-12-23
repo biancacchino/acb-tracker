@@ -15,13 +15,13 @@
       </tr>
     </thead>
     <tbody>
-      <% @holdings.each do |security, calculator| %>
+      <% @holdings.each do |holding| %>
         <tr>
-          <th scope="row"><%= security.symbol %></th>
-          <td><%= number_with_precision(calculator.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
+          <th scope="row"><%= holding.symbol %></th>
+          <td><%= number_with_precision(holding.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
           <%# Rounded to the cent (half-up) for display only. The calculation keeps full precision. %>
-          <td><%= number_to_currency(calculator.total_acb) %></td>
-          <td><%= number_to_currency(calculator.acb_per_share) %></td>
+          <td><%= number_to_currency(holding.total_acb) %></td>
+          <td><%= number_to_currency(holding.acb_per_share) %></td>
         </tr>
       <% end %>
     </tbody>

@@ -34,6 +34,9 @@ gem "strong_migrations"
 # Ruby 3.4 moved the stdlib CSV library to a bundled gem, so Bundler needs it listed
 gem "csv", "~> 3.3"
 
+# Read-only GraphQL API at /graphql [https://graphql-ruby.org]
+gem "graphql", "~> 2.6"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
