@@ -3,7 +3,7 @@
 <h1>Import transactions</h1>
 
 <% if @errors.present? %>
-  <div role="alert">
+  <div class="alert" role="alert">
     <p>Nothing was imported. Fix these and upload the file again:</p>
     <ul>
       <% @errors.each do |error| %>
@@ -13,15 +13,20 @@
   </div>
 <% end %>
 
+<div class="import-card">
+<p>The first line must be:</p>
+<pre><code><%= TransactionImporter::HEADERS.join(",") %></code></pre>
 <p>
-  The first line must be <code><%= TransactionImporter::HEADERS.join(",") %></code>.
   Dates are YYYY-MM-DD, and a blank commission means 0.
   For a split, leave quantity and price blank and fill in <code>split_from</code> and <code>split_to</code>
   (a 2-for-1 split is 1 and 2).
 </p>
 
 <%= form_with url: import_path, multipart: true do |form| %>
-  <%= form.label :file, "CSV file" %>
-  <%= form.file_field :file, accept: ".csv,text/csv", required: true %>
-  <%= form.submit "Import" %>
+  <div class="field">
+    <%= form.label :file, "CSV file" %>
+    <%= form.file_field :file, accept: ".csv,text/csv", required: true %>
+  </div>
+  <%= form.submit "Import", class: "button" %>
 <% end %>
+</div>

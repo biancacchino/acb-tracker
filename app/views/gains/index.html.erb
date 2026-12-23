@@ -3,25 +3,28 @@
 <h1>Capital gains</h1>
 
 <% if @tax_years.empty? %>
-  <p>No sales yet.</p>
+  <p class="empty">No sales yet. Gains show up here once you import a sell.</p>
 <% end %>
 
 <%# Amounts are rounded to the cent (half-up) for display only. The calculation keeps full precision. %>
 <% @tax_years.each do |tax_year| %>
-  <section>
-    <h2>Tax year <%= tax_year.year %></h2>
-    <p>Total gain: <%= number_to_currency(tax_year.total_gain) %></p>
+  <section class="tax-year">
+    <div class="tax-year-header">
+      <h2>Tax year <%= tax_year.year %></h2>
+      <p class="tax-year-total">Total gain <strong class="<%= tax_year.total_gain.negative? ? "loss" : "gain" %>"><%= number_to_currency(tax_year.total_gain) %></strong></p>
+    </div>
 
+    <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th scope="col">Trade date</th>
           <th scope="col">Symbol</th>
-          <th scope="col">Quantity</th>
-          <th scope="col">Proceeds</th>
-          <th scope="col">ACB</th>
-          <th scope="col">Commission</th>
-          <th scope="col">Gain</th>
+          <th scope="col" class="num">Quantity</th>
+          <th scope="col" class="num">Proceeds</th>
+          <th scope="col" class="num">ACB</th>
+          <th scope="col" class="num">Commission</th>
+          <th scope="col" class="num">Gain</th>
         </tr>
       </thead>
       <tbody>
@@ -29,14 +32,15 @@
           <tr>
             <td><%= sale.trade_date.iso8601 %></td>
             <td><%= sale.symbol %></td>
-            <td><%= number_with_precision(sale.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
-            <td><%= number_to_currency(sale.proceeds) %></td>
-            <td><%= number_to_currency(sale.acb) %></td>
-            <td><%= number_to_currency(sale.commission) %></td>
-            <td><%= number_to_currency(sale.gain) %></td>
+            <td class="num"><%= number_with_precision(sale.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
+            <td class="num"><%= number_to_currency(sale.proceeds) %></td>
+            <td class="num"><%= number_to_currency(sale.acb) %></td>
+            <td class="num"><%= number_to_currency(sale.commission) %></td>
+            <td class="num <%= sale.gain.negative? ? "loss" : "gain" %>"><%= number_to_currency(sale.gain) %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
+    </div>
   </section>
 <% end %>

@@ -20,7 +20,7 @@ RSpec.describe "Gains", type: :request do
 
     # Sell 40 VFV @ 110: proceeds 4,400, ACB 10,009.99 * 40 / 100 = 4,003.996, gain 4,400 - 9.99 - 4,003.996 = 386.014.
     expect(response.body).to match(
-      %r{2025-03-15</td>\s*<td>VFV</td>\s*<td>40</td>\s*<td>\$4,400\.00</td>\s*<td>\$4,004\.00</td>\s*<td>\$9\.99</td>\s*<td>\$386\.01</td>},
+      %r{2025-03-15</td>\s*<td[^>]*>VFV</td>\s*<td[^>]*>40</td>\s*<td[^>]*>\$4,400\.00</td>\s*<td[^>]*>\$4,004\.00</td>\s*<td[^>]*>\$9\.99</td>\s*<td[^>]*>\$386\.01</td>},
     )
   end
 
@@ -38,7 +38,7 @@ RSpec.describe "Gains", type: :request do
     body = response.body
     expect(body.index("Tax year 2025")).to be < body.index("Tax year 2024")
     # 2025: VFV 80 - 100 = -20. 2024: VFV 150 - 100 = 50, plus XEQT 150 - 100 = 50.
-    expect(body).to match(%r{Tax year 2025.*?Total gain: -\$20\.00}m)
-    expect(body).to match(%r{Tax year 2024.*?Total gain: \$100\.00}m)
+    expect(body).to match(%r{Tax year 2025.*?Total gain <strong[^>]*>-\$20\.00}m)
+    expect(body).to match(%r{Tax year 2024.*?Total gain <strong[^>]*>\$100\.00}m)
   end
 end

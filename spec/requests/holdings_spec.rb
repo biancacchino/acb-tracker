@@ -15,9 +15,9 @@ RSpec.describe "Holdings", type: :request do
 
     # VFV: buy 100 @ 100 + 9.99 = 10,009.99. Sell 40 keeps 60/100 of it = 6,005.994.
     # A 2-for-1 split makes 120 shares at 50.04995 each.
-    expect(response.body).to match(%r{VFV</th>\s*<td>120</td>\s*<td>\$6,005\.99</td>\s*<td>\$50\.05</td>})
+    expect(response.body).to match(%r{VFV</th>\s*<td[^>]*>120</td>\s*<td[^>]*>\$6,005\.99</td>\s*<td[^>]*>\$50\.05</td>})
     # XEQT: buy 300 @ 30 = 9,000. A 1-for-3 split makes exactly 100 shares at 90.
-    expect(response.body).to match(%r{XEQT</th>\s*<td>100</td>\s*<td>\$9,000\.00</td>\s*<td>\$90\.00</td>})
+    expect(response.body).to match(%r{XEQT</th>\s*<td[^>]*>100</td>\s*<td[^>]*>\$9,000\.00</td>\s*<td[^>]*>\$90\.00</td>})
   end
 
   it "hides a security after it is fully sold" do
