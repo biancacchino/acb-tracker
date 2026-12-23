@@ -2,15 +2,15 @@
 
 <h1>Capital gains</h1>
 
-<% if @sales_by_year.empty? %>
+<% if @tax_years.empty? %>
   <p>No sales yet.</p>
 <% end %>
 
 <%# Amounts are rounded to the cent (half-up) for display only. The calculation keeps full precision. %>
-<% @sales_by_year.each do |year, sales| %>
+<% @tax_years.each do |tax_year| %>
   <section>
-    <h2>Tax year <%= year %></h2>
-    <p>Total gain: <%= number_to_currency(sales.sum { |_symbol, gain| gain.gain }) %></p>
+    <h2>Tax year <%= tax_year.year %></h2>
+    <p>Total gain: <%= number_to_currency(tax_year.total_gain) %></p>
 
     <table>
       <thead>
@@ -25,15 +25,15 @@
         </tr>
       </thead>
       <tbody>
-        <% sales.each do |symbol, gain| %>
+        <% tax_year.sales.each do |sale| %>
           <tr>
-            <td><%= gain.trade_date.iso8601 %></td>
-            <td><%= symbol %></td>
-            <td><%= number_with_precision(gain.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
-            <td><%= number_to_currency(gain.proceeds) %></td>
-            <td><%= number_to_currency(gain.acb) %></td>
-            <td><%= number_to_currency(gain.commission) %></td>
-            <td><%= number_to_currency(gain.gain) %></td>
+            <td><%= sale.trade_date.iso8601 %></td>
+            <td><%= sale.symbol %></td>
+            <td><%= number_with_precision(sale.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
+            <td><%= number_to_currency(sale.proceeds) %></td>
+            <td><%= number_to_currency(sale.acb) %></td>
+            <td><%= number_to_currency(sale.commission) %></td>
+            <td><%= number_to_currency(sale.gain) %></td>
           </tr>
         <% end %>
       </tbody>
