@@ -26,7 +26,8 @@ class AcbCalculator
     case transaction.kind
     when "buy" then apply_buy(transaction)
     when "sell" then apply_sell(transaction)
-    when "split" then @quantity *= transaction.quantity
+    # Multiply before dividing so a 1-for-3 split of 300 shares gives exactly 100.
+    when "split" then @quantity = quantity * transaction.split_to / transaction.split_from
     else raise ArgumentError, "unknown transaction kind: #{transaction.kind.inspect}"
     end
   end

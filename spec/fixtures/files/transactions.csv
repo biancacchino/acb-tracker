@@ -1,0 +1,6 @@
+symbol,kind,trade_date,quantity,price_per_share,commission,split_from,split_to
+VFV,buy,2025-01-10,100,100.00,9.99,,
+XEQT,buy,2025-02-03,300,30.00,,,
+VFV,sell,2025-03-15,40,110.00,9.99,,
+VFV,split,2025-06-01,,,,1,2
+XEQT,split,2025-08-01,,,,3,1

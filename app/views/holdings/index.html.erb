@@ -1,0 +1,31 @@
+<% content_for :title, "Holdings" %>
+
+<h1>Holdings</h1>
+
+<% if @holdings.empty? %>
+  <p>No holdings yet.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Symbol</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Total ACB</th>
+        <th scope="col">ACB per share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @holdings.each do |security, calculator| %>
+        <tr>
+          <th scope="row"><%= security.symbol %></th>
+          <td><%= number_with_precision(calculator.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
+          <%# Rounded to the cent (half-up) for display only. The calculation keeps full precision. %>
+          <td><%= number_to_currency(calculator.total_acb) %></td>
+          <td><%= number_to_currency(calculator.acb_per_share) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p><%= link_to "Import transactions", new_import_path %></p>

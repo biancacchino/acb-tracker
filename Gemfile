@@ -31,6 +31,9 @@ gem "solid_cable"
 # Blocks migrations that could lock tables or lose data in production [https://github.com/ankane/strong_migrations]
 gem "strong_migrations"
 
+# Ruby 3.4 moved the stdlib CSV library to a bundled gem, so Bundler needs it listed
+gem "csv", "~> 3.3"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

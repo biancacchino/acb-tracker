@@ -19,20 +19,28 @@ Done for each step means `bundle exec rspec` and `bundle exec rubocop` both pass
 - [ ] Do a few Exercism Ruby exercises to practise
 
 ## Days 3-5: models, CSV import, ACB calculation
-- [ ] Model validations so bad CSV rows get readable errors (the DB constraints already exist)
-- [ ] CSV upload form and an import class (stdlib `CSV`), test-first
-- [ ] Decide on a CSV format and add a sample file to `spec/fixtures`
-- [ ] Reverse splits: a split's `quantity` is stored as one ratio, so 1-for-3 becomes 0.33333333 and leaves 300 shares at 99.999999.
-  Consider `split_from`/`split_to` columns before importing real data.
-- [ ] Reject the whole file if any row is invalid (wrap the import in a DB transaction)
-- [ ] Run `AcbCalculator` per security on the transactions, ordered by trade date
-- [ ] Holdings page: quantity, total ACB and ACB per share for each security
+CSV header: `symbol,kind,trade_date,quantity,price_per_share,commission,split_from,split_to`.
+Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the whole file.
+- [x] Migrations: add `split_from`/`split_to`, make `quantity` nullable for splits, add check constraints, then validate them in a second migration.
+  Verify: `bin/rails db:migrate` passes strong_migrations, and the DB constraint specs pass.
+- [x] `AcbCalculator` uses `split_from`/`split_to`.
+  Verify: a spec shows a 1-for-3 split turns 300 shares into exactly 100.
+- [x] Model validations on `Security` and `Transaction`.
+  Verify: model specs show a readable message for each bad field.
+- [x] `TransactionImporter` (stdlib `CSV`, one DB transaction), test-first, with fixtures in `spec/fixtures/files`.
+  Verify: importer spec covers valid rows, bad headers, bad dates, bad numbers, oversells, and rollback.
+- [x] Upload form at `/import/new`.
+  Verify: imports request spec, plus a manual upload in `bin/dev`.
+- [x] Holdings page (quantity, total ACB, ACB per share) using `AcbCalculator` with `.order(:trade_date, :id)`.
+  Verify: holdings request spec, plus a manual check against hand-computed numbers.
+- [x] Done: `bundle exec rspec` and `bundle exec rubocop` both pass.
+- Known gap: uploading the same file twice duplicates every transaction.
 
 ## Days 6-7: capital gains report page
 - [ ] Group realized gains by tax year (the calendar year of the trade date)
 - [ ] Report page with each year's total and each sale's proceeds, ACB, commission and gain
 - [ ] Round to cents only for display (see Money handling below)
-- [ ] Request specs for the upload and report pages
+- [ ] Request specs for the report page (upload page specs are done)
 
 ## Day 8: GraphQL
 - [ ] Add `graphql-ruby` with a small read-only schema: securities, holdings, gains by year
