@@ -37,10 +37,10 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 - Known gap: uploading the same file twice duplicates every transaction.
 
 ## Days 6-7: capital gains report page
-- [ ] Group realized gains by tax year (the calendar year of the trade date)
-- [ ] Report page with each year's total and each sale's proceeds, ACB, commission and gain
-- [ ] Round to cents only for display (see Money handling below)
-- [ ] Request specs for the report page (upload page specs are done)
+- [x] Group realized gains by tax year (the calendar year of the trade date)
+- [x] Report page with each year's total and each sale's proceeds, ACB, commission and gain
+- [x] Round to cents only for display (see Money handling below)
+- [x] Request specs for the report page
 
 ## Day 8: GraphQL
 - [ ] Add `graphql-ruby` with a small read-only schema: securities, holdings, gains by year
@@ -62,3 +62,6 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 ## Notes
 - **Encrypt personal data:** when a model stores personal data (for example an `Account` with an account name or number), use Rails' built-in `encrypts` on those columns.
   Run `bin/rails db:encryption:init` and keep the keys in Rails credentials.
+- **Tax year by trade date or settlement date:** the gains report groups sales by the calendar year of the trade date, as planned.
+  The CRA counts a sale in the year it settles (T+1 since May 2024), so a sale on Dec 31 can belong to the next tax year.
+  Decide whether to store a settlement date before relying on the report near year end.

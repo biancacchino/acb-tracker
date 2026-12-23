@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
   resource :import, only: %i[new create]
   resources :holdings, only: :index
+  resources :gains, only: :index
 
   root "holdings#index"
 end

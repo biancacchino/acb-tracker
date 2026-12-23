@@ -12,4 +12,14 @@ RSpec.describe Security do
     expect(security).not_to be_valid
     expect(security.errors.full_messages).to include("Symbol can't be blank")
   end
+
+  it "replays transactions in trade order, with same-day rows in insert order" do
+    security = described_class.create!(symbol: "VFV")
+    security.transactions.create!(kind: "sell", trade_date: Date.new(2025, 2, 1), quantity: 5, price_per_share: 12)
+    security.transactions.create!(kind: "buy", trade_date: Date.new(2025, 1, 1), quantity: 5, price_per_share: 10)
+    security.transactions.create!(kind: "buy", trade_date: Date.new(2025, 3, 1), quantity: 2, price_per_share: 10)
+    security.transactions.create!(kind: "sell", trade_date: Date.new(2025, 3, 1), quantity: 2, price_per_share: 11)
+
+    expect(security.acb_calculator.realized_gains.map(&:gain)).to eq([BigDecimal(10), BigDecimal(2)])
+  end
 end
