@@ -23,6 +23,13 @@ module AcbTracker
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # Password for the import form. Unset means no password, which is fine locally.
+    # Production requires it (see config/environments/production.rb).
+    config.x.upload_password = ENV["UPLOAD_PASSWORD"].presence
+
+    # The app never stores images, so skip Active Storage's image_processing check.
+    config.active_storage.variant_processor = :disabled
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

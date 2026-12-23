@@ -46,12 +46,14 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :solid_cache_store
+  # ponytail: the app doesn't cache, enqueue jobs or use Action Cable, so the in-process defaults stand in for
+  # Solid Cache and Solid Queue. Those need their own databases, and Render's free plan has one Postgres.
+  # Switch back (and see config/database.yml) once something uses them.
+  config.cache_store = :memory_store
 
-  # Replace the default in-process and non-durable queuing backend for Active Job.
-  config.active_job.queue_adapter = :solid_queue
-  config.solid_queue.connects_to = { database: { writing: :queue } }
+  # Fail at boot instead of leaving the import form open to anyone with the URL.
+  config.x.upload_password = ENV.fetch("UPLOAD_PASSWORD")
+  config.active_job.queue_adapter = :async
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

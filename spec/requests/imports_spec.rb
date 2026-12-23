@@ -36,6 +36,44 @@ RSpec.describe "Imports", type: :request do
     expect(response.body).to include("Choose a CSV file to upload")
   end
 
+  context "when an upload password is set" do
+    before { allow(Rails.configuration.x).to receive(:upload_password).and_return("s3cret") }
+
+    let(:valid_credentials) do
+      { "HTTP_AUTHORIZATION" => ActionController::HttpAuthentication::Basic.encode_credentials("admin", "s3cret") }
+    end
+
+    it "asks for the password before showing the form or importing" do
+      get new_import_path
+      expect(response).to have_http_status(:unauthorized)
+
+      post import_path, params: { file: fixture_file_upload("transactions.csv", "text/csv") }
+      expect(response).to have_http_status(:unauthorized)
+      expect(Transaction.count).to eq(0)
+    end
+
+    it "rejects a wrong password" do
+      get new_import_path,
+        headers: { "HTTP_AUTHORIZATION" => ActionController::HttpAuthentication::Basic.encode_credentials("admin", "nope") }
+
+      expect(response).to have_http_status(:unauthorized)
+    end
+
+    it "imports with the right password" do
+      post import_path, params: { file: fixture_file_upload("transactions.csv", "text/csv") }, headers: valid_credentials
+
+      expect(response).to redirect_to(holdings_path)
+      expect(Transaction.count).to eq(5)
+    end
+
+    it "keeps the holdings and gains pages public" do
+      get holdings_path
+      expect(response).to have_http_status(:ok)
+      get gains_path
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   it "rejects a file over 1 MB before reading it" do
     stub_const("ImportsController::MAX_FILE_SIZE", 10)
 
