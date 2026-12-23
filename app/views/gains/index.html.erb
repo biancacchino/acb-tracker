@@ -1,0 +1,42 @@
+<% content_for :title, "Capital gains" %>
+
+<h1>Capital gains</h1>
+
+<% if @sales_by_year.empty? %>
+  <p>No sales yet.</p>
+<% end %>
+
+<%# Amounts are rounded to the cent (half-up) for display only. The calculation keeps full precision. %>
+<% @sales_by_year.each do |year, sales| %>
+  <section>
+    <h2>Tax year <%= year %></h2>
+    <p>Total gain: <%= number_to_currency(sales.sum { |_symbol, gain| gain.gain }) %></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Trade date</th>
+          <th scope="col">Symbol</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Proceeds</th>
+          <th scope="col">ACB</th>
+          <th scope="col">Commission</th>
+          <th scope="col">Gain</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% sales.each do |symbol, gain| %>
+          <tr>
+            <td><%= gain.trade_date.iso8601 %></td>
+            <td><%= symbol %></td>
+            <td><%= number_with_precision(gain.quantity, precision: 8, strip_insignificant_zeros: true, delimiter: ",") %></td>
+            <td><%= number_to_currency(gain.proceeds) %></td>
+            <td><%= number_to_currency(gain.acb) %></td>
+            <td><%= number_to_currency(gain.commission) %></td>
+            <td><%= number_to_currency(gain.gain) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+<% end %>

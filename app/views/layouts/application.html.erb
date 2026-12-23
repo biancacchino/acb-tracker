@@ -24,6 +24,11 @@
   </head>
 
   <body>
+    <nav>
+      <%= link_to "Holdings", holdings_path %> |
+      <%= link_to "Capital gains", gains_path %> |
+      <%= link_to "Import transactions", new_import_path %>
+    </nav>
     <% if notice %>
       <p role="status"><%= notice %></p>
     <% end %>

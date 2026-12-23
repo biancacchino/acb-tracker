@@ -97,7 +97,7 @@ class TransactionImporter
   # Replays each touched security's full history, including earlier imports, so an oversell anywhere is caught.
   def oversell_errors(securities)
     securities.filter_map do |security|
-      AcbCalculator.new(security.transactions.order(:trade_date, :id))
+      security.acb_calculator
       nil
     rescue AcbCalculator::InsufficientSharesError => error
       "#{security.symbol}: #{error.message}"
