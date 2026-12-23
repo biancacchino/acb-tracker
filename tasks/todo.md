@@ -48,6 +48,8 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 
 ## Days 9-10: deploy and README
 - [ ] Deploy to Render or Fly.io with a managed Postgres
+  - [x] `render.yaml` blueprint, password on the import form (`UPLOAD_PASSWORD`), sample portfolio seed
+  - [ ] Connect the repo in Render (needs my account) and check the live site
 - [x] Add an RSpec job to the GitHub Actions CI (needs a Postgres service)
 - [ ] README: what it does, how to run it, a screenshot, the live link
 - [ ] README "Money handling" section:

@@ -11,6 +11,6 @@ development:
 test:
   <<: *default
 
+# No separate cache database in production: the app uses :memory_store (see config/environments/production.rb).
 production:
-  database: cache
   <<: *default

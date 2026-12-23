@@ -1,0 +1,32 @@
+# Render blueprint: one web service and one Postgres database, both on the free plan.
+# Render redeploys on every push to main.
+# Free plan limits: the service sleeps after 15 minutes idle, and the free database expires after 30 days.
+
+databases:
+  - name: acb-tracker-db
+    plan: free
+    databaseName: acb_tracker_production
+    user: acb_tracker
+
+services:
+  - type: web
+    name: acb-tracker
+    runtime: ruby
+    plan: free
+    buildCommand: bundle install && bin/rails assets:precompile
+    # The free plan has no pre-deploy step, so migrations run at start.
+    # db:prepare creates and seeds the database on the first deploy, then only runs new migrations.
+    startCommand: bin/rails db:prepare && bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: acb-tracker-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      # Render asks for this when the blueprint is created. Production won't boot without it.
+      - key: UPLOAD_PASSWORD
+        sync: false
+      - key: BUNDLE_WITHOUT
+        value: development:test
