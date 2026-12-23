@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Acb Tracker" %></title>
+    <title><%= content_for(:title) || "ACB Tracker" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Acb Tracker">
+    <meta name="application-name" content="ACB Tracker">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -24,14 +24,22 @@
   </head>
 
   <body>
-    <nav>
-      <%= link_to "Holdings", holdings_path %> |
-      <%= link_to "Capital gains", gains_path %> |
-      <%= link_to "Import transactions", new_import_path %>
-    </nav>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <%= link_to "ACB Tracker", holdings_path, class: "site-name" %>
+        <nav class="site-nav" aria-label="Main">
+          <%# current_page? adds aria-current, which screen readers announce and the CSS uses for the active tab. %>
+          <% [["Holdings", holdings_path], ["Capital gains", gains_path], ["Import", new_import_path]].each do |label, path| %>
+            <%= link_to label, path, "aria-current": ("page" if current_page?(path)) %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
     <% if notice %>
-      <p role="status"><%= notice %></p>
+      <div class="notice"><p role="status"><%= notice %></p></div>
     <% end %>
-    <%= yield %>
+    <main>
+      <%= yield %>
+    </main>
   </body>
 </html>
