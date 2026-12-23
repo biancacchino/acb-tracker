@@ -9,8 +9,9 @@ RSpec.describe AcbCalculator do
     Transaction.new(kind: "sell", trade_date:, quantity:, price_per_share: price, commission:)
   end
 
-  def split(ratio)
-    Transaction.new(kind: "split", trade_date: Date.new(2026, 3, 1), quantity: ratio)
+  # A 2-for-1 split is split(from: 1, to: 2): every 1 share becomes 2.
+  def split(from:, to:)
+    Transaction.new(kind: "split", trade_date: Date.new(2026, 3, 1), split_from: from, split_to: to)
   end
 
   it "adds a buy's commission to the ACB" do
@@ -70,11 +71,18 @@ RSpec.describe AcbCalculator do
   end
 
   it "changes the quantity but not the total ACB on a split" do
-    result = described_class.new([buy("100", "10"), split("2")])
+    result = described_class.new([buy("100", "10"), split(from: 1, to: 2)])
 
     expect(result.quantity).to eq(BigDecimal(200))
     expect(result.total_acb).to eq(BigDecimal(1000))
     expect(result.acb_per_share).to eq(BigDecimal(5))
+  end
+
+  it "keeps a 1-for-3 reverse split exact" do
+    result = described_class.new([buy("300", "10"), split(from: 3, to: 1)])
+
+    expect(result.quantity).to eq(BigDecimal(100))
+    expect(result.acb_per_share).to eq(BigDecimal(30))
   end
 
   it "raises when selling more than is held" do

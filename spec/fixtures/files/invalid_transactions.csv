@@ -1,0 +1,4 @@
+symbol,kind,trade_date,quantity,price_per_share,commission,split_from,split_to
+VFV,buy,2025-01-10,10,100.00,0,,
+VFV,buy,01/02/2025,10,100.00,0,,
+VFV,buy,2025-01-11,abc,100.00,0,,
