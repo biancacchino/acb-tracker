@@ -47,16 +47,16 @@ Dates are YYYY-MM-DD, a blank commission means 0, and one bad row rejects the wh
 - [x] Return money as strings, not floats (GraphQL `Float` would lose precision)
 
 ## Days 9-10: deploy and README
-- [ ] Deploy to Render or Fly.io with a managed Postgres
+- [x] Deploy to Render or Fly.io with a managed Postgres
   - [x] `render.yaml` blueprint, password on the import form (`UPLOAD_PASSWORD`), sample portfolio seed
-  - [ ] Connect the repo in Render (needs my account) and check the live site
+  - [x] Connected the repo in Render. Live at https://acb-tracker.onrender.com
 - [x] Add an RSpec job to the GitHub Actions CI (needs a Postgres service)
-- [ ] README: what it does, how to run it, a screenshot, the live link
-- [ ] README "Money handling" section:
+- [x] README: what it does, how to run it, a screenshot, the live link
+- [x] README "Money handling" section:
   - Money is `BigDecimal` in Ruby and `decimal` in Postgres
   - Rounding rules: ACB is kept at full precision, and rounding happens only when amounts are shown (to the cent, half-up)
   - Why not floats: `0.1 + 0.2 != 0.3` in binary floating point, and small errors add up across many trades
-- [ ] README line: "I use Wealthsimple's `ws-style` RuboCop config and `strong_migrations`."
+- [x] README line: "I use Wealthsimple's `ws-style` RuboCop config and `strong_migrations`."
 
 ## Stretch (not now)
 - [ ] Superficial loss rule
