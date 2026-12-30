@@ -32,7 +32,7 @@ gem "solid_cable"
 gem "strong_migrations"
 
 # Ruby 3.4 moved the stdlib CSV library to a bundled gem, so Bundler needs it listed
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 
 # Read-only GraphQL API at /graphql [https://graphql-ruby.org]
 gem "graphql", "~> 2.6"
