@@ -56,7 +56,7 @@ group :development, :test do
   # Wealthsimple's RuboCop config (Standard + rubocop-rspec) [https://github.com/wealthsimple/ws-style]
   gem "ws-style", "~> 7.7", require: false
 
-  gem "rspec-rails", "~> 8.0"
+  gem "rspec-rails", "~> 8.1"
 end
 
 group :development do
